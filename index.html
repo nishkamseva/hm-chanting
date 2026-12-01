@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Himalayan Meditation · Gita Chanting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Tiro+Devanagari+Sanskrit&family=Hind:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf8f1; --peach:#fbe3d4; --rose:#f6d6de; --lav:#e6defa; --sky:#dcecf7; --mint:#dff2e8;
+  --gold:#c9a25b; --gold-d:#a37d38; --ink:#4a3b52; --muted:#7d6f86; --line:#eadfd3;
+  --ok:#5fae84; --bad:#d9757a; --card:#ffffffcc;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%,var(--lav),transparent 60%),
+    radial-gradient(900px 500px at 110% 10%,var(--peach),transparent 60%),
+    radial-gradient(900px 600px at 50% 120%,var(--sky),transparent 60%),
+    var(--cream);
+  background-attachment:fixed;
+}
+.deva{font-family:'Tiro Devanagari Sanskrit',serif}
+.serif{font-family:'Cormorant Garamond',serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+.hidden{display:none!important}
+
+/* header */
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.5px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+
+/* welcome */
+.welcome{text-align:center;padding-top:28px}
+.logo-big{width:132px;height:132px;filter:drop-shadow(0 8px 24px #c98a5a44);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 8px 34px #e0a06a77)}}
+.mantra{font-size:clamp(28px,6vw,44px);color:#8a5a2b;margin-top:18px;line-height:1.3}
+.pranam{font-size:clamp(18px,3.6vw,24px);color:var(--muted);margin-top:6px}
+.title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,46px);font-weight:600;margin-top:18px;letter-spacing:1px}
+.sub{color:var(--muted);margin-top:4px;font-size:15px;letter-spacing:.4px}
+.divider{width:160px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* auth card */
+.card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 40px #b9a1c41f}
+.auth{max-width:400px;margin:8px auto 0;padding:24px;text-align:left}
+.tabs{display:flex;background:#f4ece4;border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:999px;font:600 14px 'Nunito Sans';color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px #0000000f}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--muted)}
+.field{position:relative}
+input[type=text],input[type=password]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fffdfa;font:16px 'Nunito Sans';color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c9a25b26}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;padding:8px;color:var(--muted);border-radius:8px}
+.eye:hover{color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.row{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--muted)}
+.row input{width:17px;height:17px;accent-color:var(--gold)}
+.btn{width:100%;margin-top:18px;padding:13px;border:0;border-radius:14px;cursor:pointer;font:700 16px 'Nunito Sans';color:#fff;letter-spacing:.3px;background:linear-gradient(135deg,#d4ad6a,#b98a8f 60%,#a493c9);box-shadow:0 6px 18px #b98a8f40;transition:transform .15s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-ghost{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:600 13px 'Nunito Sans';color:var(--muted)}
+.msg{min-height:20px;margin-top:12px;font-size:14px;text-align:center}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
+
+/* home */
+.greet{margin:28px 0 6px;text-align:center}
+.greet h2{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600}
+.greet p{color:var(--muted)}
+.section-h{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.section-h h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600}
+.section-h span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ch{padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;text-align:left;font:inherit;color:inherit}
+.ch:hover{transform:translateY(-3px);box-shadow:0 14px 40px #b9a1c435}
+.ch .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 15px 'Nunito Sans';background:var(--bg,#f6ecdf);color:#7a5a3a;margin-bottom:10px}
+.ch .sa{font-size:19px;line-height:1.35}
+.ch .en{color:var(--muted);font-size:13px;margin-top:3px}
+.ch .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
+.bar{height:5px;border-radius:9px;background:#efe6dc;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#b49ad6)}
+
+/* chapter page */
+.back{margin-top:22px}
+.chap-head{text-align:center;margin-top:12px}
+.chap-head .sa{font-size:32px;color:#8a5a2b}
+.chap-head .en{color:var(--muted)}
+.soon{padding:28px;text-align:center;margin-top:22px;color:var(--muted);line-height:1.6}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:.92}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.ch{padding:14px}.ch .sa{font-size:16px}.section-h{flex-direction:column;gap:2px}.section-h h3{font-size:22px}.who span{display:none}}
+/* chapter view */
+.player{padding:16px 18px;margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.play{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#d4ad6a,#a493c9);box-shadow:0 6px 16px #b98a8f40;flex:none}
+.play svg{width:22px;height:22px}
+.ptrack{flex:1;min-width:180px}
+.ptrack .lbl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:4px}
+#pTime{white-space:nowrap;margin-left:10px}
+.play:disabled{opacity:.45;cursor:default;box-shadow:none}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.speed{display:flex;gap:4px}
+.speed button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 9px;font:600 12px 'Nunito Sans';color:var(--muted);cursor:pointer}
+.speed button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.noaudio{color:var(--muted);font-size:14px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 4px}
+.tools label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}
+.tools select{padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:14px 'Nunito Sans';color:var(--ink)}
+.verse{padding:18px 20px;margin-top:12px;scroll-margin-top:16px}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.vno{font:700 13px 'Nunito Sans';color:#7a5a3a;background:#f6ecdf;border-radius:999px;padding:3px 10px}
+.spk{font-size:15px;color:var(--muted)}
+.sline{font-family:'Hind','Noto Sans Devanagari',sans-serif;font-weight:700;color:#7d2c1e;font-size:calc(clamp(21px,4.6vw,27px) * var(--vscale,1));line-height:1.9;text-align:center}
+.fsz{display:inline-flex;gap:6px}.fsz .mini{min-width:44px;font-weight:700}
+.sline .danda{color:#7d2c1e}.nw{white-space:nowrap}
+.w{border:0;background:none;font:inherit;color:inherit;padding:0 3px;margin:0 -1px;border-radius:8px;cursor:pointer;transition:background .15s}
+.w:hover{background:#f4ece4}
+.w.sel{background:#e6defa;box-shadow:0 0 0 2px #c9b8f0 inset}
+.danda{color:var(--muted);padding:0 2px}
+.trl{color:var(--muted);font-size:15px;margin-top:6px;font-style:italic;line-height:1.6}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(680px,100%);max-height:72vh;overflow:auto;background:#fffdfa;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #4a3b5226;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px));transition:transform .28s ease;z-index:20}
+.sheet{visibility:hidden}
+.sheet.open{transform:translate(-50%,0);visibility:visible}
+.sheet .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;padding:6px 10px}
+.sheet .big{font-size:34px;color:#8a5a2b;margin:2px 40px 2px 0}
+.sheet h4{font:600 20px 'Cormorant Garamond',serif;margin:16px 0 6px}
+.sv{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;background:#fff}
+.sv.hit{border-color:#c9b8f0;background:#f7f3ff}
+.sv .eq{font-size:20px}
+.sv .rule{font-size:14px;color:var(--muted);margin-top:4px}
+.mic{margin-top:14px;width:100%;padding:12px;border-radius:14px;border:1px dashed #c9b8f0;background:#f7f3ff;color:#5b4a8a;font:600 15px 'Nunito Sans';cursor:not-allowed}
+/* practice */
+.w.learned{box-shadow:inset 0 -3px 0 #9fd8b8}
+.w.ok{animation:okf 1s ease}
+.w.bad{animation:badf 1s ease}
+@keyframes okf{0%,60%{background:#bfeccf}100%{background:none}}
+@keyframes badf{0%,60%{background:#f8cfd2}100%{background:none}}
+.mic{cursor:pointer;border-style:solid;transition:background .2s}
+.mic:disabled{cursor:not-allowed;opacity:.6}
+.mic.listen{background:#fff3e6;border-color:#e8b67a;color:#8a5a2b;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #e8b67a22}}
+.result{margin-top:12px;padding:14px;border-radius:14px;text-align:center;font-size:15px}
+.result b{display:block;font-size:22px;margin-bottom:2px}
+.result.ok{background:#e4f6ec;color:#2f7d55}
+.result.bad{background:#fbe7e8;color:#a8484d}
+.flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:30}
+.flash.ok{background:radial-gradient(circle,#bfeccf88,transparent 70%);animation:fl 1s}
+.flash.bad{background:radial-gradient(circle,#f8cfd288,transparent 70%);animation:fl 1s}
+@keyframes fl{20%{opacity:1}100%{opacity:0}}
+.vfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.vbtn{border:0;border-radius:999px;padding:8px 14px;font:700 13px 'Nunito Sans';color:#fff;background:linear-gradient(135deg,#d4ad6a,#a493c9);cursor:pointer}
+.vbtn:disabled{background:#e9e1d8;color:#9b8f99;cursor:not-allowed}
+.vbtn.listen{background:#e8b67a;animation:pulse 1.2s infinite}
+.vres{margin-top:10px;font-size:14px}
+.vres .wd{display:inline-block;padding:1px 6px;margin:2px;border-radius:6px}
+.vres .wd.y{background:#e4f6ec;color:#2f7d55}.vres .wd.n{background:#fbe7e8;color:#a8484d}
+.passed{color:#2f7d55;font-weight:700}
+.hintbox{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff8ec;color:#7a5a3a;font-size:14px}
+/* listen + timing */
+.lbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 12px 'Nunito Sans';color:var(--muted);cursor:pointer}
+.lbtn.on{background:#f7f3ff;color:#5b4a8a;border-color:#c9b8f0}
+.timing{padding:16px 18px;margin-top:14px}
+.timing h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
+.tapbig{width:100%;margin:12px 0;padding:18px;border:0;border-radius:16px;font:700 18px 'Nunito Sans';color:#fff;background:linear-gradient(135deg,#c79d55,#8f7fc0);cursor:pointer}
+.trows{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:260px;overflow:auto;margin-top:8px}
+.trow{display:flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+.trow b{min-width:38px}
+.trow input{width:64px!important;padding:4px 6px!important;font-size:13px!important}
+.trow button{border:0;background:none;cursor:pointer;color:var(--muted);padding:2px}
+/* certificates */
+.cert{padding:14px 18px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#fff8ec,#f7f3ff)}
+.cert b{font-family:'Cormorant Garamond',serif;font-size:20px}
+.cert a{font-weight:700;color:#5b4a8a}
+/* admin */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.tile{padding:16px}
+.tile b{display:block;font:700 28px/1.2 'Nunito Sans',sans-serif}
+.tile span{color:var(--muted);font-size:13px}
+.panel{padding:18px;margin-top:18px}
+.panel h3{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #f2ebe3;vertical-align:middle}
+tr.click{cursor:pointer}
+tr.click:hover td,tr.sel td{background:#faf3ea}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#efe6dc;color:#7a5a3a;white-space:nowrap}
+.pill.admin{background:#e6defa;color:#5b4a8a}
+.pill.ok{background:#dff2e8;color:#2f7d55}
+.pill.bad{background:#f8dfe0;color:#a8484d}
+.mini{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font:600 12px 'Nunito Sans';color:var(--muted);cursor:pointer;white-space:nowrap}
+.mini:hover{color:var(--ink)}
+.reset{display:flex;gap:6px;margin-top:6px}
+.reset input{padding:7px 10px!important;font-size:14px!important;max-width:150px}
+.filter{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.filter h3{margin:0}
+.nowrap{white-space:nowrap}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+.loading{display:grid;place-items:center;min-height:60vh;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="vLoading" class="loading"><div class="deva" style="font-size:28px">ॐ</div></div>
+
+  <!-- ============ WELCOME + SIGN IN ============ -->
+  <section id="vAuth" class="hidden">
+    <div class="welcome">
+      <img class="logo-big hm-logo" alt="Himalayan Meditation logo">
+      <div class="mantra deva">ॐ आदिपुरुषाय नमः</div>
+      <div class="pranam deva">दण्डवत् प्रणाम गुरुदेव जी</div>
+      <div class="title">Himalayan Meditation</div>
+      <div class="sub">Shrimad Bhagavad Gita · Chanting Practice</div>
+      <div class="divider"></div>
+    </div>
+
+    <form class="card auth" id="authForm" autocomplete="on">
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabLogin" class="on">Sign in</button>
+        <button type="button" id="tabReg">New here? Register</button>
+      </div>
+      <label for="uName">Your name</label>
+      <input type="text" id="uName" name="username" autocomplete="username" placeholder="e.g. Radha Sharma" required>
+      <label for="uPass">Password</label>
+      <div class="field">
+        <input type="password" id="uPass" name="password" autocomplete="current-password" placeholder="At least 4 characters" required>
+        <button type="button" class="eye" id="eye" aria-label="Show password" title="Show password">
+          <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="hint" id="passHint">Simple rule: at least 4 characters. Letters, numbers or anything you like.</div>
+      <label class="row" style="margin-top:14px;font-weight:400"><input type="checkbox" id="remember" checked> Remember me on this device</label>
+      <button class="btn" id="submitBtn" type="submit">Sign in</button>
+      <div class="msg" id="authMsg"></div>
+    </form>
+  </section>
+
+  <!-- ============ HOME: CHAPTER INDEX ============ -->
+  <section id="vHome" class="hidden">
+    <div class="topbar">
+      <div class="brand"><img class="hm-logo" alt=""><b>Himalayan Meditation</b></div>
+      <div class="who"><span id="whoName"></span><button class="btn-ghost" id="adminBtn" style="display:none">Admin</button><button class="btn-ghost" id="pwBtn">Change password</button><button class="btn-ghost" id="logoutBtn">Sign out</button></div>
+    </div>
+    <div class="greet">
+      <div class="deva" style="color:#8a5a2b;font-size:20px">ॐ आदिपुरुषाय नमः</div>
+      <h2 id="greetText">Hari Om</h2>
+      <p>Choose a chapter to begin your chanting practice.</p>
+    </div>
+    <div class="section-h"><h3>श्रीमद्भगवद्गीता · Chapters</h3><span>18 chapters · 701 verses</span></div>
+    <div class="card cert hidden" id="gitaCert"></div>
+    <div class="grid" id="chapterGrid"></div>
+  </section>
+
+  <!-- ============ CHAPTER ============ -->
+  <section id="vChapter" class="hidden">
+    <div class="topbar">
+      <div class="brand"><img class="hm-logo" alt=""><b>Himalayan Meditation</b></div>
+      <button class="btn-ghost" id="backBtn">← All chapters</button>
+    </div>
+    <div class="chap-head">
+      <div class="serif" style="color:var(--muted);letter-spacing:2px" id="chNo"></div>
+      <div class="sa deva" id="chSa"></div>
+      <div class="en" id="chEn"></div>
+    </div>
+    <div class="card cert hidden" id="chCert"></div>
+    <div class="card player" id="player">
+      <button class="play" id="playBtn" aria-label="Play Ghurnimegham Ji's chanting"></button>
+      <div class="ptrack">
+        <div class="lbl"><span>Ghurnimegham Ji · full chapter</span><span id="pTime">0:00 / 0:00</span></div>
+        <input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Position">
+      </div>
+      <div class="speed" id="speed"><button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button><button data-r="1.25">1.25×</button></div>
+      <audio id="chAudio" preload="none"></audio>
+    </div>
+    <div class="tools">
+      <label><input type="checkbox" id="showTr"> Show Roman letters</label>
+      <span class="fsz"><button class="mini" id="fMinus" aria-label="Smaller verse text">A−</button><button class="mini" id="fPlus" aria-label="Bigger verse text">A+</button></span>
+      <span><button class="mini hidden" id="timingBtn">Verse times (admin)</button> <label style="display:inline-flex">Go to verse <select id="jump"></select></label></span>
+    </div>
+    <div class="hint">Tap any word to see how it splits (Sandhi Vigrah). ▶ Listen plays Ghurnimegham Ji chanting just that verse.</div>
+    <div class="card timing hidden" id="timingPanel">
+      <div class="filter"><h3>Verse start times (admin)</h3><span><button class="mini" id="tSave">Save times</button> <button class="mini" id="tClose">Close</button></span></div>
+      <div class="hint">Play the chapter and tap the big button each time a new verse begins. You can fix any time below, then press ▶ to check it. These times are used for ▶ Listen and for the tune check.</div>
+      <button class="tapbig" id="tTap">▶ Start the chapter from verse 1</button>
+      <div class="trows" id="tRows"></div>
+    </div>
+    <div id="verseList"></div>
+  </section>
+
+  <div class="sheet" id="sheet" role="dialog" aria-label="Word details">
+    <button class="x" id="sheetX" aria-label="Close">×</button>
+    <div class="serif" style="color:var(--muted);letter-spacing:1px" id="sheetRef"></div>
+    <div class="big deva" id="sheetWord"></div>
+    <div id="sheetBody"></div>
+    <button class="mic" id="micBtn">🎙 Chant this word</button>
+    <div id="wordResult"></div>
+  </div>
+  <div class="flash" id="flash"></div>
+
+  <!-- ============ CHANGE PASSWORD ============ -->
+  <section id="vPassword" class="hidden">
+    <div class="topbar">
+      <div class="brand"><img class="hm-logo" alt=""><b>Himalayan Meditation</b></div>
+      <button class="btn-ghost" id="pwBack">← All chapters</button>
+    </div>
+    <div class="greet"><h2>Change password</h2><p>Simple rule: at least 4 characters.</p></div>
+    <form class="card auth" id="pwForm">
+      <label for="pwOld">Current password</label>
+      <div class="field"><input type="password" id="pwOld" autocomplete="current-password" required><button type="button" class="eye" data-for="pwOld" aria-label="Show password">👁</button></div>
+      <label for="pwNew">New password</label>
+      <div class="field"><input type="password" id="pwNew" autocomplete="new-password" required><button type="button" class="eye" data-for="pwNew" aria-label="Show password">👁</button></div>
+      <button class="btn" id="pwSave" type="submit">Save new password</button>
+      <div class="msg" id="pwMsg"></div>
+    </form>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="vAdmin" class="hidden">
+    <div class="topbar">
+      <div class="brand"><img class="hm-logo" alt=""><b>Himalayan Meditation</b></div>
+      <div class="who"><button class="btn-ghost" id="refreshAdmin">Refresh</button><button class="btn-ghost" id="adminBack">← All chapters</button></div>
+    </div>
+    <div class="greet"><h2>Admin</h2><p>Who has signed in, when, and how each person is progressing.</p></div>
+    <div class="tiles" id="adminTiles"></div>
+    <div class="card panel">
+      <h3>Students</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Name</th><th>Role</th><th>Last sign-in</th><th>Sign-ins</th><th>Words learned</th><th>Verses passed</th><th>By heart</th><th>Practice today</th><th>Practice total</th><th>Last verse</th><th>Certificates</th><th></th></tr></thead>
+        <tbody id="userRows"></tbody>
+      </table></div>
+      <div class="hint">Tap a name to see only that person's activity and chanting attempts. Practice time is counted while a chapter is open.</div>
+    </div>
+    <div class="card panel">
+      <h3 id="pracTitle">Chanting attempts</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>When</th><th>Name</th><th>Verse</th><th>What</th><th>Target</th><th>Heard</th><th>Score</th></tr></thead>
+        <tbody id="pracRows"></tbody>
+      </table></div>
+    </div>
+    <div class="card panel">
+      <div class="filter"><h3 id="logTitle">Sign-in log</h3><button class="mini hidden" id="clearFilter">Show everyone</button></div>
+      <div class="scroll"><table>
+        <thead><tr><th>When</th><th>Name</th><th>What happened</th></tr></thead>
+        <tbody id="logRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <footer>Himalayan Meditation · दण्डवत् प्रणाम गुरुदेव जी</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>window.HM_API='https://script.google.com/macros/s/AKfycbzqdqbSysUljhWO9KfH6QQuEptnZ-i6epn9DsPcMwsn2HMZr9h8qqR3lWcpCFeGoAtn/exec';</script>
+<script>
+var LOGO = "data:image/webp;base64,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";
+document.querySelectorAll('.hm-logo').forEach(function (i) { i.src = LOGO; });
+
+/* ---------- backend bridge (google.script.run, or a local preview mock) ---------- */
+var IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+var HM_API = window.HM_API || '';          // set on the stand-alone web page; empty inside Apps Script
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (resolve, reject) {
+    if (HM_API) {
+      fetch(HM_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+        .then(function (res) { return res.json(); })
+        .then(function (j) { if (j.ok) resolve(j.result); else reject(new Error(j.error || 'Something went wrong.')); })
+        .catch(function () { reject(new Error('Could not reach the app. Please check your internet connection.')); });
+    } else if (IS_GAS) {
+      var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e && e.message ? e : new Error(String(e))); });
+      r[fn].apply(r, args);
+    } else {
+      setTimeout(function () { try { resolve(MOCK[fn].apply(null, args)); } catch (e) { reject(e); } }, 250);
+    }
+  });
+}
+
+/* Local preview only: lets the page run outside Apps Script. */
+var MOCK = (function () {
+  var users = {}, sessions = {};
+  var CH = [[1,'अर्जुनविषादयोगः','Arjuna Vishada Yoga',47],[2,'साङ्ख्ययोगः','Sankhya Yoga',72],[3,'कर्मयोगः','Karma Yoga',43],[4,'ज्ञानकर्मसंन्यासयोगः','Jnana Karma Sannyasa Yoga',42],[5,'कर्मसंन्यासयोगः','Karma Sannyasa Yoga',29],[6,'आत्मसंयमयोगः','Atma Samyama Yoga',47],[7,'ज्ञानविज्ञानयोगः','Jnana Vijnana Yoga',30],[8,'अक्षरब्रह्मयोगः','Akshara Brahma Yoga',28],[9,'राजविद्याराजगुह्ययोगः','Raja Vidya Raja Guhya Yoga',34],[10,'विभूतियोगः','Vibhuti Yoga',42],[11,'विश्वरूपदर्शनयोगः','Vishvarupa Darshana Yoga',55],[12,'भक्तियोगः','Bhakti Yoga',20],[13,'क्षेत्रक्षेत्रज्ञविभागयोगः','Kshetra Kshetrajna Vibhaga Yoga',35],[14,'गुणत्रयविभागयोगः','Gunatraya Vibhaga Yoga',27],[15,'पुरुषोत्तमयोगः','Purushottama Yoga',20],[16,'दैवासुरसम्पद्विभागयोगः','Daivasura Sampad Vibhaga Yoga',24],[17,'श्रद्धात्रयविभागयोगः','Shraddhatraya Vibhaga Yoga',28],[18,'मोक्षसंन्यासयोगः','Moksha Sannyasa Yoga',78]]
+    .map(function (c) { return { n: c[0], sa: c[1], en: c[2], verses: c[3] }; });
+  function chk(n, p) { n = String(n || '').trim(); if (n.length < 2) throw new Error('Please enter your name (at least 2 letters).'); if (String(p || '').length < 4) throw new Error('Password must be at least 4 characters.'); return n; }
+  function sess(n) { var t = 'tok' + Math.random(); sessions[t] = n.toLowerCase(); return t; }
+  return {
+    apiRegister: function (n, p) { n = chk(n, p); var k = n.toLowerCase(); if (users[k]) throw new Error('This name is already registered. Please sign in, or add your surname.'); users[k] = { name: n, p: p, role: k === 'nishkam' ? 'admin' : 'student' }; return { token: sess(n), user: { name: n, role: users[k].role } }; },
+    apiLogin: function (n, p) { var u = users[String(n).trim().toLowerCase()]; if (!u || u.p !== p) throw new Error('Name or password does not match.'); return { token: sess(n), user: { name: u.name, role: u.role } }; },
+    apiResume: function (t) { var k = sessions[t]; return k && users[k] ? { user: { name: users[k].name, role: users[k].role } } : null; },
+    apiLogout: function () { return true; },
+    apiChapters: function () { return CH; },
+    apiChapter: function (t, n) {
+      var vs = (window.__MOCK_VERSES || [
+        [1, 1, 'धृतराष्ट्र उवाच', 'धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥', 'dharmakṣetre kurukṣetre samavetā yuyutsavaḥ\nmāmakāḥ pāṇḍavāścaiva kimakurvata sañjaya'],
+        [1, 2, 'सञ्जय उवाच', 'दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा ।\nआचार्यमुपसङ्गम्य राजा वचनमब्रवीत् ॥', 'dṛṣṭvā tu pāṇḍavānīkaṃ vyūḍhaṃ duryodhanastadā\nācāryamupasaṅgamya rājā vacanamabravīt']
+      ]).filter(function (r) { return r[0] === Number(n); }).map(function (r) { return { v: r[1], speaker: r[2], sa: r[3], tr: r[4] }; });
+      return {
+        chapter: CH[n - 1], verses: vs, audio: window.__MOCK_AUDIO || '', progress: { words: {}, verses: {}, passed: {}, tune: {} },
+        timing: window.__MOCK_TIMING || {}, pitch: window.__MOCK_PITCH || null,
+        sandhi: Number(n) === 1 ? { 1: [
+          { word: '', pada: 'धृतराष्ट्रः | उवाच | धर्म-क्षेत्रे | कुरु-क्षेत्रे | समवेताः | युयुत्सवः । / मामकाः | पाण्डवाः | च | एव | किम् | अकुर्वत | सञ्जय ॥ १ ॥', vigraha: '', rule: '' },
+          { word: 'धृतराष्ट्र उवाच', pada: '', vigraha: 'धृतराष्ट्रः + उवाच', rule: 'अः के बाद अ से भिन्न स्वर (उ) आने पर विसर्ग गिर जाता है। (Visarga drops before उ.)' },
+          { word: 'पाण्डवाश्चैव', pada: '', vigraha: 'पाण्डवाः + च + एव', rule: 'च से पहले विसर्ग श् में बदलता है, और अ + ए मिलकर वृद्धि स्वर ऐ बन जाता है। (Visarga → श्; अ + ए = ऐ.)' },
+          { word: 'किमकुर्वत', pada: '', vigraha: 'किम् + अकुर्वत', rule: 'हलन्त म् आगे के अ स्वर से जुड़कर म बन जाता है। (Final म् merges with following अ.)' }
+        ] } : {}
+      };
+    },
+    apiPractice: function () { return true; },
+    apiSaveTimings: function () { return true; },
+    apiCertificate: function (t, c, l, prev) { return { url: 'https://drive.google.com/sample-certificate' }; },
+    apiTime: function () { return true; },
+    apiAdmin: function () {
+      var now = Date.now(), d = function (h) { return new Date(now - h * 36e5).toISOString(); };
+      return {
+        users: [
+          { key: 'nishkam', name: 'Nishkam', role: 'admin', joined: d(30), lastLogin: d(0.1), logins: 4, week: 4, failed: 0, activeToday: true, versesLearned: 0, practiceMinutes: 0 },
+          { key: 'radha sharma', name: 'Radha Sharma (sample)', role: 'student', joined: d(26), lastLogin: d(3), logins: 6, week: 6, failed: 1, activeToday: true, versesLearned: 3, wordsLearned: 41, byHeart: 1, practiceMinutes: 95, todayMinutes: 22, lastVerse: '1.4' },
+          { key: 'gopal', name: 'Gopal (sample)', role: 'student', joined: d(80), lastLogin: d(50), logins: 2, week: 2, failed: 0, activeToday: false, versesLearned: 0, practiceMinutes: 0 }
+        ],
+        practice: [
+          { time: d(2.9), key: 'radha sharma', name: 'Radha Sharma (sample)', where: '1.4', kind: 'word', target: 'युयुधानो', heard: 'युयुधानो', score: 100, passed: true },
+          { time: d(3), key: 'radha sharma', name: 'Radha Sharma (sample)', where: '1.3', kind: 'verse', target: 'पश्यैतां …', heard: 'पश्यैताम …', score: 88, passed: false, byHeart: true }
+        ],
+        log: [
+          { time: d(0.1), key: 'nishkam', name: 'Nishkam', event: 'login' },
+          { time: d(3), key: 'radha sharma', name: 'Radha Sharma (sample)', event: 'login' },
+          { time: d(3.1), key: 'radha sharma', name: 'Radha Sharma (sample)', event: 'failed login' },
+          { time: d(26), key: 'radha sharma', name: 'Radha Sharma (sample)', event: 'registered' },
+          { time: d(30), key: 'nishkam', name: 'Nishkam', event: 'registered' },
+          { time: d(50), key: 'gopal', name: 'Gopal (sample)', event: 'login' }
+        ]
+      };
+    },
+    apiAdminResetPassword: function () { return true; },
+    apiChangePassword: function (t, o, n) { var k = sessions[t]; if (!k || users[k].p !== o) throw new Error('Your current password is not correct.'); if (String(n).length < 4) throw new Error('New password must be at least 4 characters.'); users[k].p = n; return true; },
+    apiAdminSetRole: function () { return true; }
+  };
+})();
+
+/* ---------- small helpers ---------- */
+var $ = function (id) { return document.getElementById(id); };
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+var session = { token: null, user: null };
+function show(id) { ['vLoading', 'vAuth', 'vHome', 'vChapter', 'vAdmin', 'vPassword'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); }); window.scrollTo(0, 0); }
+function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('show'); }, 2600); }
+
+/* ---------- sign in / register ---------- */
+var mode = 'login';
+function setMode(m) {
+  mode = m;
+  $('tabLogin').classList.toggle('on', m === 'login');
+  $('tabReg').classList.toggle('on', m === 'register');
+  $('submitBtn').textContent = m === 'login' ? 'Sign in' : 'Create my account';
+  $('uPass').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
+  $('authMsg').textContent = '';
+}
+$('tabLogin').onclick = function () { setMode('login'); };
+$('tabReg').onclick = function () { setMode('register'); };
+
+var EYE_OPEN = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+var EYE_SHUT = '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>';
+$('eye').onclick = function () {
+  var p = $('uPass'), showing = p.type === 'text';
+  p.type = showing ? 'password' : 'text';
+  $('eyeIcon').innerHTML = showing ? EYE_OPEN : EYE_SHUT;
+  this.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  this.title = this.getAttribute('aria-label');
+};
+
+$('authForm').onsubmit = function (e) {
+  e.preventDefault();
+  var name = $('uName').value, pass = $('uPass').value, remember = $('remember').checked;
+  var btn = $('submitBtn'), msg = $('authMsg');
+  if (name.trim().length < 2) { msg.className = 'msg err'; msg.textContent = 'Please enter your name.'; return; }
+  if (pass.length < 4) { msg.className = 'msg err'; msg.textContent = 'Password must be at least 4 characters.'; return; }
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = '';
+  api(mode === 'login' ? 'apiLogin' : 'apiRegister', name, pass, remember)
+    .then(function (res) {
+      session = res;
+      if (remember) { store.set('hm_token', res.token); store.set('hm_name', res.user.name); }
+      else { store.del('hm_token'); store.set('hm_name', res.user.name); }
+      $('uPass').value = '';
+      enterHome(mode === 'register');
+    })
+    .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; })
+    .then(function () { btn.disabled = false; });
+};
+
+$('logoutBtn').onclick = function () {
+  api('apiLogout', session.token).catch(function () {});
+  store.del('hm_token'); session = { token: null, user: null };
+  $('uName').value = store.get('hm_name') || '';
+  setMode('login'); show('vAuth');
+};
+
+/* ---------- home ---------- */
+var PASTELS = ['#fbe3d4', '#e6defa', '#dcecf7', '#dff2e8', '#f6d6de', '#fbf0cf'];
+function enterHome(isNew) {
+  var u = session.user;
+  $('whoName').textContent = u.name;
+  $('adminBtn').style.display = u.role === 'admin' ? '' : 'none';
+  $('greetText').textContent = (isNew ? 'Welcome, ' : 'Hari Om, ') + u.name;
+  show('vHome');
+  if (isNew) toast('Your account is ready. Jai Gurudev!');
+  api('apiChapters', session.token).then(renderChapters).catch(function (e) { toast(e.message); });
+}
+function renderChapters(list) {
+  var g = $('chapterGrid'); g.innerHTML = '';
+  certBox($('gitaCert'), 'Shrimad Bhagavad Gita, all 18 chapters,', 0, list.every(function (c) { return (c.passed || 0) >= c.verses; }));
+  list.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.className = 'card ch';
+    b.style.setProperty('--bg', PASTELS[i % PASTELS.length]);
+    b.innerHTML = '<div class="num">' + c.n + '</div>' +
+      '<div class="sa deva">' + c.sa + '</div><div class="en">' + c.en + '</div>' +
+      '<div class="meta"><span>' + c.verses + ' verses</span><span>' + (c.passed || 0) + ' / ' + c.verses + ' passed</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round((c.passed || 0) / c.verses * 100) + '%"></i></div>';
+    b.onclick = function () { openChapter(c); };
+    g.appendChild(b);
+  });
+}
+/* ---------- chapter ---------- */
+var chData = null, audio = $('chAudio');
+var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+$('playBtn').innerHTML = PLAY;
+function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+function openChapter(c) {
+  $('chNo').textContent = 'CHAPTER ' + c.n;
+  $('chSa').textContent = c.sa;
+  $('chEn').textContent = c.en + ' · ' + c.verses + ' verses';
+  $('verseList').innerHTML = '<div class="card soon">Loading verses…</div>';
+  audio.pause(); audio.removeAttribute('src'); $('playBtn').innerHTML = PLAY; $('pTime').textContent = '0:00 / 0:00'; $('pSeek').value = 0;
+  show('vChapter');
+  api('apiChapter', session.token, c.n).then(renderChapter).catch(function (e) { $('verseList').innerHTML = '<div class="card soon">' + esc(e.message) + '</div>'; });
+}
+function renderChapter(d) {
+  chData = d;
+  var hasAudio = !!d.audio;
+  $('playBtn').disabled = !hasAudio; $('pSeek').disabled = !hasAudio;
+  $('player').querySelector('.lbl span').textContent = hasAudio ? 'Ghurnimegham Ji · full chapter' : 'Ghurnimegham Ji’s audio will appear here once it is added to Google Drive';
+  if (hasAudio) loadAudio(d);
+  $('timingBtn').classList.toggle('hidden', !(session.user.role === 'admin' && hasAudio));
+  $('timingPanel').classList.add('hidden');
+  if (!d.verses.length) { $('verseList').innerHTML = '<div class="card soon">The verses are not loaded yet. Run setup once in Apps Script.</div>'; return; }
+  $('jump').innerHTML = d.verses.map(function (v) { return '<option value="' + v.v + '">' + d.chapter.n + '.' + v.v + '</option>'; }).join('');
+  $('verseList').innerHTML = d.verses.map(function (v) {
+    var lines = v.sa.split('\n').map(function (line) {
+      return '<div class="sline deva">' + line.split(/\s+/).filter(String).map(function (w) {
+        return /^[।॥]+$/.test(w) ? '<span class="danda">' + w + '</span>' : '<button class="w' + (isLearned(v.v, w) ? ' learned' : '') + '" data-v="' + v.v + '">' + esc(w) + '</button>';
+      }).join(' ').replace(/(<button[^>]*>[^<]*<\/button>) (<span class="danda">[^<]*<\/span>)/g, '<span class="nw">$1&nbsp;$2</span>') + '</div>';
+    }).join('') + '<div class="vfoot" id="vf' + v.v + '"></div><div class="vres" id="vr' + v.v + '"></div>';
+    return '<article class="card verse" id="v' + v.v + '">' +
+      '<div class="vhead"><span class="vno">' + d.chapter.n + '.' + v.v + '</span><span class="spk deva">' + esc(v.speaker) + '</span></div>' +
+      lines.replace('<div class="vfoot"', '<div class="trl"' + ($('showTr').checked ? '' : ' hidden') + '>' + esc(v.tr).replace(/\n/g, '<br>') + '</div><div class="vfoot"') + '</article>';
+  }).join('');
+  d.verses.forEach(function (v) { renderVerseFoot(v.v); });
+  renderChCert();
+  startTimer();
+}
+var vscale = 1;
+try { vscale = Number(localStorage.getItem('hmVScale')) || 1; } catch (e) {}
+function setVScale(x) {
+  vscale = Math.max(0.7, Math.min(2, Math.round(x * 10) / 10));
+  document.documentElement.style.setProperty('--vscale', vscale);
+  try { localStorage.setItem('hmVScale', vscale); } catch (e) {}
+}
+setVScale(vscale);
+$('fMinus').onclick = function () { setVScale(vscale - 0.1); };
+$('fPlus').onclick = function () { setVScale(vscale + 0.1); };
+$('showTr').onchange = function () { var on = this.checked; document.querySelectorAll('.trl').forEach(function (e) { e.hidden = !on; }); };
+$('jump').onchange = function () { var el = $('v' + this.value); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
+/* Audio comes through the app itself (in parts), so it plays whatever Google accounts the browser has open. */
+var audioUrl = null;
+function b64ToBytes(b) { var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function loadAudio(d) {
+  var n = d.chapter.n, lbl = $('player').querySelector('.lbl span');
+  if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+  audio.removeAttribute('src');
+  if (!IS_GAS && !HM_API) { audio.src = d.audio; return; }
+  $('playBtn').disabled = true; lbl.textContent = 'Loading Ghurnimegham Ji’s audio…';
+  api('apiAudioPart', session.token, n, 0).then(function (first) {
+    var rest = [];
+    for (var i = 1; i < first.total; i++) rest.push(api('apiAudioPart', session.token, n, i));
+    return Promise.all(rest).then(function (parts) { return [first].concat(parts); });
+  }).then(function (parts) {
+    if (!chData || chData.chapter.n !== n) return;
+    audioUrl = URL.createObjectURL(new Blob(parts.map(function (p) { return b64ToBytes(p.data); }), { type: 'audio/mpeg' }));
+    audio.src = audioUrl;
+    $('playBtn').disabled = false; lbl.textContent = 'Ghurnimegham Ji · full chapter';
+  }).catch(function () {
+    if (!chData || chData.chapter.n !== n) return;
+    audio.src = d.audio; $('playBtn').disabled = false; lbl.textContent = 'Ghurnimegham Ji · full chapter';
+  });
+}
+$('playBtn').onclick = function () {
+  if (audio.paused) { audio.play().catch(function () { toast('Could not play the audio. Please check your connection.'); }); }
+  else audio.pause();
+};
+audio.onplay = function () { $('playBtn').innerHTML = PAUSE; };
+audio.onpause = function () { $('playBtn').innerHTML = PLAY; };
+audio.ontimeupdate = function () {
+  $('pTime').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+  if (audio.duration) $('pSeek').value = Math.round(audio.currentTime / audio.duration * 1000);
+};
+$('pSeek').oninput = function () { if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; };
+$('speed').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  audio.playbackRate = Number(b.dataset.r);
+  this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+};
+function plain(w) { return String(w).replace(/[।॥|\s]/g, ''); }
+$('verseList').onclick = function (e) {
+  var b = e.target.closest('.w'); if (!b) return;
+  document.querySelectorAll('.w.sel').forEach(function (x) { x.classList.remove('sel'); });
+  b.classList.add('sel');
+  var v = Number(b.dataset.v), word = b.textContent, list = (chData.sandhi && chData.sandhi[v]) || [];
+  current = { v: v, word: word, el: b };
+  $('wordResult').innerHTML = '';
+  $('micBtn').textContent = '🎙 Chant this word';
+  $('sheetRef').textContent = 'VERSE ' + chData.chapter.n + '.' + v;
+  $('sheetWord').textContent = word;
+  var pada = list.filter(function (r) { return !r.word && r.pada; })[0];
+  var rules = list.filter(function (r) { return r.word; });
+  var pw = plain(word);
+  var hit = rules.filter(function (r) {
+    return r.word.split(/\s*\/\s*|\s+/).some(function (t) { t = plain(t.replace(/\.{2,}|…/g, '')); return t && (t === pw || (t.length > 2 && pw.indexOf(t) === 0 && t.length >= pw.length - 1)); });
+  })[0];
+  var html = '';
+  if (hit) html += '<h4>How this word splits</h4>' + svRow(hit, true);
+  else if (list.length) html += '<div class="hint">This word has no sandhi of its own. It is chanted as it is written.</div>';
+  if (pada) html += '<h4>पदच्छेद · chanting units</h4><div class="sv"><div class="eq deva" style="font-size:18px;line-height:1.7">' + esc(pada.pada).replace(/ \/ /g, '<br>') + '</div></div>';
+  if (rules.length > (hit ? 1 : 0)) html += '<h4>Other sandhi in this verse</h4>' + rules.filter(function (r) { return r !== hit; }).map(function (r) { return svRow(r, false); }).join('');
+  else html += '<div class="hint" style="font-size:14px">The Sandhi Vigrah for this verse isn’t loaded yet. It will appear here once the Sandhi Vigrah files are added.</div>';
+  $('sheetBody').innerHTML = html;
+  $('sheet').classList.add('open');
+};
+/* ---------- chanting practice (browser speech recognition) ---------- */
+var current = null;
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var PASS_WORD = 0.8, PASS_VERSE_WORD = 0.75;
+
+function isLearned(v, w) { var l = chData && chData.progress.words[v]; return !!(l && l.indexOf(w) >= 0); }
+function verseWords(v) {
+  var vv = chData.verses.filter(function (x) { return x.v === v; })[0];
+  return vv ? vv.sa.split(/\s+/).filter(function (w) { return w && !/^[।॥]+$/.test(w); }) : [];
+}
+
+/* Make Sanskrit and Hindi spellings comparable. */
+function norm(t) {
+  return String(t).normalize('NFC')
+    .replace(/[‌‍़]/g, '')                    // joiners, nukta
+    .replace(/[ङञणनम]्(?=[क-ह])/g, 'ं')                      // nasal + halant before consonant = anusvara
+    .replace(/ँ/g, 'ं')
+    .replace(/ः/g, '')                                        // visarga is often not written by recognisers
+    .replace(/ृ/g, '्रि').replace(/ऋ/g, 'रि')
+    .replace(/ष/g, 'श')
+    .replace(/्(?=$|\s)/g, '')                                // final halant
+    .replace(/[^ऀ-ॿ]/g, '')
+    .replace(/[।॥०-९]/g, '');
+}
+function lev(a, b) {
+  var m = a.length, n = b.length, d = [], i, j;
+  for (i = 0; i <= m; i++) { d[i] = [i]; }
+  for (j = 1; j <= n; j++) d[0][j] = j;
+  for (i = 1; i <= m; i++) for (j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[m][n];
+}
+function sim(a, b) { a = norm(a); b = norm(b); if (!a || !b) return 0; return 1 - lev(a, b) / Math.max(a.length, b.length); }
+
+/* Sounds and flashes */
+var actx = null;
+function tone(freqs, type, dur) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach(function (f, i) {
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.14;
+      o.type = type; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  } catch (e) {}
+}
+function feedback(ok) {
+  tone(ok ? [880, 1318.5, 1760] : [220, 185], ok ? 'sine' : 'triangle', ok ? 0.9 : 0.5);
+  var f = $('flash'); f.className = 'flash'; void f.offsetWidth; f.className = 'flash ' + (ok ? 'ok' : 'bad');
+}
+
+function listen(opts) {
+  if (!SR) { opts.onError('Chanting practice needs Google Chrome (on computer or Android) or Safari on iPhone. Please open the app there.'); return null; }
+  var r = new SR();
+  r.lang = 'hi-IN'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = !!opts.continuous;
+  var heard = [], done = false;
+  r.onresult = function (e) {
+    for (var i = e.resultIndex; i < e.results.length; i++) {
+      if (!e.results[i].isFinal) continue;
+      var alts = []; for (var k = 0; k < e.results[i].length; k++) alts.push(e.results[i][k].transcript);
+      heard.push(alts);
+    }
+  };
+  r.onerror = function (e) {
+    done = true;
+    var m = e.error === 'not-allowed' ? MIC_BLOCKED
+      : e.error === 'service-not-allowed' ? (IS_SAFARI ? 'Safari’s speech service is off. On a Mac, turn on Dictation (System Settings › Keyboard › Dictation), or open the app in Google Chrome.' : MIC_BLOCKED)
+      : e.error === 'no-speech' ? 'I didn’t hear anything. Please chant a little louder and closer to the microphone.'
+      : e.error === 'audio-capture' ? 'No microphone could be used. Check that a microphone is connected and not in use by another app.'
+      : e.error === 'network' ? 'Speech recognition needs an internet connection. Please check your connection and try again.'
+      : 'Listening stopped (' + e.error + '). Please try again.';
+    opts.onError(m);
+  };
+  r.onend = function () { if (!done) { done = true; opts.onDone(heard); } };
+  function go() { try { r.start(); } catch (e) { done = true; opts.onError('Could not start the microphone (' + e.message + ').'); } }
+  if (micReady || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) go();
+  else navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+    st.getTracks().forEach(function (t) { t.stop(); }); micReady = true; go();
+  }).catch(function (e) {
+    done = true;
+    opts.onError(e && e.name === 'NotFoundError' ? 'No microphone was found on this device.' : MIC_BLOCKED);
+  });
+  return r;
+}
+var micReady = false;
+var IS_SAFARI = /^((?!chrome|android|crios).)*safari/i.test(navigator.userAgent);
+var MIC_BLOCKED = 'The microphone is blocked. Click the icon at the left of the web address, set Microphone to Allow, then reload the page.';
+
+/* Word practice */
+var wordRec = null;
+$('micBtn').onclick = function () {
+  if (!current) return;
+  if (wordRec) { wordRec.stop(); return; }
+  var btn = this, cur = current;
+  btn.classList.add('listen'); btn.textContent = '● Listening… chant the word now';
+  $('wordResult').innerHTML = '';
+  wordRec = listen({
+    onError: function (m) { wordRec = null; btn.classList.remove('listen'); btn.textContent = '🎙 Try again'; $('wordResult').innerHTML = '<div class="hintbox">' + esc(m) + '</div>'; },
+    onDone: function (heard) {
+      wordRec = null; btn.classList.remove('listen'); btn.textContent = '🎙 Chant again';
+      var alts = heard.length ? heard[heard.length - 1] : [], best = 0, bestText = '';
+      alts.forEach(function (a) {
+        var cands = [a.replace(/\s+/g, '')].concat(a.split(/\s+/));
+        cands.forEach(function (c) { var sc = sim(c, cur.word); if (sc > best) { best = sc; bestText = a; } });
+      });
+      var ok = best >= PASS_WORD, pct = Math.round(best * 100);
+      feedback(ok);
+      cur.el.classList.remove('ok', 'bad'); void cur.el.offsetWidth; cur.el.classList.add(ok ? 'ok' : 'bad');
+      $('wordResult').innerHTML = '<div class="result ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'शुभम्! Correct' : 'Not quite, try again') + '</b>' +
+        (alts.length ? 'I heard: <span class="deva">' + esc(bestText || alts[0]) + '</span> · ' + pct + '% match' : 'I couldn’t make out any words.') + '</div>';
+      api('apiPractice', session.token, { chapter: chData.chapter.n, verse: cur.v, kind: 'word', target: cur.word, heard: bestText || alts[0] || '', score: pct, passed: ok });
+      if (ok) {
+        var l = chData.progress.words[cur.v] = chData.progress.words[cur.v] || [];
+        if (l.indexOf(cur.word) < 0) l.push(cur.word);
+        cur.el.classList.add('learned');
+        renderVerseFoot(cur.v);
+      }
+    }
+  });
+};
+
+/* Verse footer: learned words, chant the verse */
+function renderVerseFoot(v) {
+  var words = verseWords(v), uniq = words.filter(function (w, i) { return words.indexOf(w) === i; });
+  var learned = uniq.filter(function (w) { return isLearned(v, w); }).length;
+  var best = chData.progress.verses[v] || 0, all = learned === uniq.length, passed = chData.progress.passed[v], tb = chData.progress.tune[v];
+  $('vf' + v).innerHTML = '<span>' + (verseRange(v) ? '<button class="lbtn" data-listen="' + v + '">▶ Listen</button> ' : '') +
+    'Words learned: <b>' + learned + ' / ' + uniq.length + '</b>' +
+    (best ? ' · Best: words <b>' + best + '%</b>' + (tb != null ? ', tune <b>' + tb + '%</b>' : '') : '') +
+    (passed ? ' · <b class="passed">✓ Passed 100%</b>' : '') + '</span>' +
+    '<span><label style="display:inline-flex;gap:6px;align-items:center;margin:0 10px 0 0;font-weight:400"><input type="checkbox" class="bh" data-v="' + v + '"> By heart</label>' +
+    '<button class="vbtn" data-v="' + v + '"' + (all ? '' : ' disabled title="Learn every word of this verse first"') + '>🎙 Chant the whole verse</button></span>';
+}
+var verseRec = null;
+$('verseList').addEventListener('click', function (e) {
+  var b = e.target.closest('.vbtn'); if (!b || b.disabled) return;
+  var v = Number(b.dataset.v), byHeart = $('vf' + v).querySelector('.bh').checked, art = $('v' + v);
+  if (verseRec) { verseRec.stop(); return; }
+  if (byHeart) art.querySelectorAll('.sline').forEach(function (l) { l.style.visibility = 'hidden'; });
+  var tuneRef = refContour(v), pitchRec = tuneRef ? startPitch() : null;
+  b.classList.add('listen'); b.textContent = '■ Stop when you finish';
+  $('vr' + v).innerHTML = '<span class="hint">Listening… chant the whole verse, then tap Stop.</span>';
+  verseRec = listen({
+    continuous: true,
+    onError: function (m) { verseRec = null; if (pitchRec) pitchRec.stop(); finishVerse(v, art, b); $('vr' + v).innerHTML = '<div class="hintbox">' + esc(m) + '</div>'; },
+    onDone: function (heard) {
+      verseRec = null; finishVerse(v, art, b);
+      var mine = pitchRec ? pitchRec.stop() : null;
+      var tune = tuneRef && mine ? tuneScore(mine, tuneRef) : null;
+      var said = heard.map(function (alts) { return alts[0]; }).join(' ').split(/\s+/).filter(String);
+      var target = verseWords(v), j = 0, hits = target.map(function () { return false; });
+      target.forEach(function (w, i) {          // walk forward through what was heard, allowing skips
+        for (var k = j; k < Math.min(said.length, j + 4); k++) {
+          var one = sim(said[k], w), two = k + 1 < said.length ? sim(said[k] + said[k + 1], w) : 0;
+          if (one >= PASS_VERSE_WORD || two >= PASS_VERSE_WORD) { hits[i] = true; j = k + (two > one ? 2 : 1); break; }
+        }
+      });
+      var pct = Math.round(hits.filter(Boolean).length / target.length * 100), wordsOk = pct === 100;
+      var inTune = tune != null && tune >= TUNE_PASS, ok = wordsOk && inTune;
+      feedback(ok);
+      chData.progress.verses[v] = Math.max(chData.progress.verses[v] || 0, pct);
+      if (tune != null) chData.progress.tune[v] = Math.max(chData.progress.tune[v] || 0, tune);
+      if (ok) { chData.progress.passed[v] = true; renderChCert(); }
+      var head = ok ? '✓ 100%: correct chanting in Ghurnimegham Ji’s tune' + (byHeart ? ', by heart!' : '')
+        : wordsOk && tune == null ? 'Words 100%, the tune could not be checked'
+        : wordsOk ? 'The words are correct, but the tune differs from Ghurnimegham Ji'
+        : pct + '% of the words correct';
+      var tuneLine = tune == null ? (tuneRef ? 'I couldn’t hear a clear melody. Please chant a little louder.' : 'The tune check for this verse isn’t set up yet.')
+        : 'Tune match with Ghurnimegham Ji: ' + tune + '% ' + (inTune ? '✓' : '(needs ' + TUNE_PASS + '% or more). Listen with ▶ and follow the rise and fall of his chanting.');
+      $('vr' + v).innerHTML = '<div class="result ' + (ok ? 'ok' : 'bad') + '"><b>' + head + '</b>Words: ' + pct + '% · ' + esc(tuneLine) + '</div>' +
+        '<div class="deva" style="margin-top:8px">' + target.map(function (w, i) { return '<span class="wd ' + (hits[i] ? 'y' : 'n') + '">' + esc(w) + '</span>'; }).join(' ') + '</div>';
+      api('apiPractice', session.token, { chapter: chData.chapter.n, verse: v, kind: 'verse', target: target.join(' '), heard: said.join(' '), score: pct, passed: ok, byHeart: byHeart, tune: tune });
+      renderVerseFoot(v);
+    }
+  });
+});
+function finishVerse(v, art, b) {
+  art.querySelectorAll('.sline').forEach(function (l) { l.style.visibility = ''; });
+  b.classList.remove('listen'); b.textContent = '🎙 Chant the whole verse';
+}
+
+/* Practice time: counted while a chapter is open and the page is visible */
+var timer = null, secs = 0;
+function startTimer() {
+  stopTimer();
+  timer = setInterval(function () {
+    if (document.visibilityState === 'visible') secs++;
+    if (secs >= 60) flushTime();
+  }, 1000);
+}
+function flushTime() { if (secs && chData) { api('apiTime', session.token, chData.chapter.n, secs).catch(function () {}); secs = 0; } }
+function stopTimer() { flushTime(); if (timer) clearInterval(timer); timer = null; }
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushTime(); });
+
+/* ---------- tune: pitch contour of the chanter vs Ghurnimegham Ji ---------- */
+var TUNE_PASS = 80;
+function verseRange(v) {
+  var t = chData && chData.timing; if (!t || t[v] == null) return null;
+  var next = t[v + 1] != null ? t[v + 1] : (v === chData.verses.length ? (audio.duration || t[v] + 30) : null);
+  return next == null ? null : [t[v], next];
+}
+function decodePitch(str, a, b, fps) {      // returns semitone values (null = silence)
+  var out = [];
+  for (var i = Math.floor(a * fps) + 1; i < Math.min(str.length, Math.floor(b * fps) + 1); i++) {
+    var c = str.charCodeAt(i); out.push(c === 33 ? null : (c - 80) / 2);
+  }
+  return out;
+}
+function refContour(v) {
+  var r = verseRange(v); if (!r || !chData.pitch) return null;
+  var c = decodePitch(chData.pitch.data, r[0], r[1], chData.pitch.fps);
+  return c.filter(function (x) { return x != null; }).length > 10 ? c : null;
+}
+function centre(c) {                          // voiced values relative to their median (key-independent)
+  var v = c.filter(function (x) { return x != null; }); if (v.length < 8) return null;
+  var s = v.slice().sort(function (a, b) { return a - b; }), m = s[Math.floor(s.length / 2)];
+  return v.map(function (x) { return x - m; });
+}
+function shrink(a, n) { if (a.length <= n) return a; var o = []; for (var i = 0; i < n; i++) o.push(a[Math.floor(i * a.length / n)]); return o; }
+function tuneScore(mine, ref) {
+  var a = centre(mine), b = centre(ref); if (!a || !b) return null;
+  a = shrink(a, 160); b = shrink(b, 160);
+  var n = a.length, m = b.length, INF = 1e9, D = [], i, j, w = Math.max(8, Math.ceil(Math.max(n, m) * 0.15));
+  for (i = 0; i <= n; i++) { D[i] = new Float64Array(m + 1).fill(INF); }
+  D[0][0] = 0;
+  for (i = 1; i <= n; i++) {
+    var jc = Math.round(i * m / n);
+    for (j = Math.max(1, jc - w); j <= Math.min(m, jc + w); j++) {
+      var cost = Math.min(Math.abs(a[i - 1] - b[j - 1]), 6);
+      D[i][j] = cost + Math.min(D[i - 1][j] + 0.4, D[i][j - 1] + 0.4, D[i - 1][j - 1]);   // small cost for stretching
+    }
+  }
+  var avg = D[n][m] / (n + m);              // average semitone difference along the best path
+  return Math.max(0, Math.min(100, Math.round(100 - avg * 40)));
+}
+function startPitch() {
+  var stream = null, ctx = null, an = null, buf = null, iv = null, vals = [];
+  try {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
+      stream = st; ctx = new (window.AudioContext || window.webkitAudioContext)();
+      an = ctx.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(an.fftSize);
+      ctx.createMediaStreamSource(st).connect(an);
+      iv = setInterval(function () { an.getFloatTimeDomainData(buf); vals.push(detectPitch(buf, ctx.sampleRate)); }, 100);
+    }).catch(function () {});
+  } catch (e) {}
+  return { stop: function () {
+    if (iv) clearInterval(iv);
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    if (ctx) ctx.close();
+    var hz = vals.filter(Boolean); if (hz.length < 8) return null;
+    var s = hz.slice().sort(function (a, b) { return a - b; }), med = s[Math.floor(s.length / 2)];
+    return vals.map(function (f) { return f ? Math.round(24 * Math.log2(f / med)) / 2 : null; });
+  } };
+}
+function detectPitch(b, sr) {                 // normalised autocorrelation, 70–500 Hz
+  var n = b.length, rms = 0, i, lag;
+  for (i = 0; i < n; i++) rms += b[i] * b[i];
+  rms = Math.sqrt(rms / n); if (rms < 0.01) return null;
+  var minL = Math.floor(sr / 500), maxL = Math.floor(sr / 70), best = 0, bestL = 0;
+  for (lag = minL; lag <= maxL; lag++) {
+    var sum = 0, e1 = 0, e2 = 0;
+    for (i = 0; i < n - lag; i++) { sum += b[i] * b[i + lag]; e1 += b[i] * b[i]; e2 += b[i + lag] * b[i + lag]; }
+    var r = sum / Math.sqrt(e1 * e2 + 1e-9);
+    if (r > best) { best = r; bestL = lag; }
+  }
+  return best > 0.6 ? sr / bestL : null;
+}
+
+/* ▶ Listen: play Ghurnimegham Ji for just one verse */
+var stopAt = null;
+$('verseList').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-listen]'); if (!b) return;
+  var v = Number(b.dataset.listen), r = verseRange(v); if (!r) return;
+  audio.currentTime = r[0]; stopAt = r[1];
+  audio.play().catch(function () { toast('Could not play the audio.'); });
+});
+audio.addEventListener('timeupdate', function () { if (stopAt != null && audio.currentTime >= stopAt) { audio.pause(); stopAt = null; } });
+$('playBtn').addEventListener('click', function () { stopAt = null; }, true);
+
+/* Admin: tap the verse start times */
+var tStarts = {}, tNext = 1;
+$('timingBtn').onclick = function () {
+  tStarts = {}; Object.keys(chData.timing || {}).forEach(function (k) { tStarts[k] = chData.timing[k]; });
+  tNext = 1; renderTRows(); $('tTap').textContent = '▶ Start the chapter from verse 1';
+  $('timingPanel').classList.remove('hidden');
+};
+$('tClose').onclick = function () { $('timingPanel').classList.add('hidden'); audio.pause(); };
+$('tTap').onclick = function () {
+  if (audio.paused && tNext === 1) { audio.currentTime = 0; stopAt = null; audio.play(); this.textContent = 'Verse 1 starts now'; return; }
+  tStarts[tNext] = Math.max(0, Math.round((audio.currentTime - 0.3) * 100) / 100);   // allow for reaction time
+  tNext++;
+  this.textContent = tNext <= chData.verses.length ? 'Verse ' + tNext + ' starts now' : 'All verses marked. Press Save times';
+  renderTRows();
+};
+function renderTRows() {
+  $('tRows').innerHTML = chData.verses.map(function (v) {
+    var t = tStarts[v.v];
+    return '<div class="trow"><b>' + chData.chapter.n + '.' + v.v + '</b><input type="text" inputmode="decimal" data-t="' + v.v + '" value="' + (t == null ? '' : t) + '"><button data-tp="' + v.v + '" title="Play from here">▶</button></div>';
+  }).join('');
+}
+$('tRows').addEventListener('change', function (e) { var i = e.target.closest('[data-t]'); if (i) { var x = parseFloat(i.value); if (isNaN(x)) delete tStarts[i.dataset.t]; else tStarts[i.dataset.t] = x; } });
+$('tRows').addEventListener('click', function (e) { var b = e.target.closest('[data-tp]'); if (b && tStarts[b.dataset.tp] != null) { stopAt = null; audio.currentTime = tStarts[b.dataset.tp]; audio.play(); } });
+$('tSave').onclick = function () {
+  api('apiSaveTimings', session.token, chData.chapter.n, tStarts).then(function () {
+    chData.timing = {}; Object.keys(tStarts).forEach(function (k) { chData.timing[k] = tStarts[k]; });
+    chData.verses.forEach(function (v) { renderVerseFoot(v.v); }); toast('Verse times saved.');
+  }).catch(function (e) { toast(e.message); });
+};
+
+/* ---------- certificates ---------- */
+function certBox(el, title, chapter, earned) {
+  var admin = session.user.role === 'admin';
+  if (!earned && !admin) { el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  el.innerHTML = '<span><b>' + (earned ? '🎓 ' + title + ' complete!' : title + ' certificate') + '</b><br><span class="hint">' +
+    (earned ? 'Every verse is correct and in Ghurnimegham Ji’s tune.' : 'Admin: preview how the certificate looks.') + '</span></span>' +
+    '<span class="certAct"><button class="vbtn" data-cert="' + chapter + '" data-prev="' + (earned ? '' : '1') + '">' + (earned ? 'Get my certificate' : 'Preview certificate') + '</button></span>';
+}
+function renderChCert() {
+  var passed = Object.keys(chData.progress.passed).length;
+  certBox($('chCert'), 'Chapter ' + chData.chapter.n, chData.chapter.n, passed >= chData.verses.length);
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-cert]'); if (!b) return;
+  var box = b.parentNode; b.disabled = true; b.textContent = 'Preparing…';
+  api('apiCertificate', session.token, Number(b.dataset.cert), LOGO, !!b.dataset.prev).then(function (r) {
+    box.innerHTML = '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">Open certificate (PDF) ↗</a>';
+  }).catch(function (err) { b.disabled = false; b.textContent = 'Try again'; toast(err.message); });
+});
+
+function svRow(r, isHit) {
+  return '<div class="sv' + (isHit ? ' hit' : '') + '"><div class="eq deva">' + esc(r.word) + ' → ' + esc(r.vigraha || r.pada) + '</div>' +
+    (r.rule ? '<div class="rule deva">' + esc(r.rule) + '</div>' : '') + '</div>';
+}
+$('sheetX').onclick = function () { $('sheet').classList.remove('open'); document.querySelectorAll('.w.sel').forEach(function (x) { x.classList.remove('sel'); }); };
+$('backBtn').onclick = function () { audio.pause(); $('sheet').classList.remove('open'); stopTimer(); show('vHome'); api('apiChapters', session.token).then(renderChapters).catch(function () {}); };
+$('adminBtn').onclick = openAdmin;
+
+/* ---------- change password ---------- */
+$('pwBtn').onclick = function () { $('pwOld').value = ''; $('pwNew').value = ''; $('pwMsg').textContent = ''; show('vPassword'); };
+$('pwBack').onclick = function () { show('vHome'); };
+document.querySelectorAll('#pwForm .eye').forEach(function (b) {
+  b.innerHTML = $('eyeIcon').outerHTML.replace('id="eyeIcon"', '');
+  b.onclick = function () {
+    var i = $(b.dataset.for), showing = i.type === 'text';
+    i.type = showing ? 'password' : 'text';
+    b.querySelector('svg').innerHTML = showing ? EYE_OPEN : EYE_SHUT;
+  };
+});
+$('pwForm').onsubmit = function (e) {
+  e.preventDefault();
+  var msg = $('pwMsg'), btn = $('pwSave');
+  if ($('pwNew').value.length < 4) { msg.className = 'msg err'; msg.textContent = 'New password must be at least 4 characters.'; return; }
+  btn.disabled = true;
+  api('apiChangePassword', session.token, $('pwOld').value, $('pwNew').value)
+    .then(function () { msg.className = 'msg ok'; msg.textContent = 'Password changed. Use the new one next time.'; $('pwOld').value = ''; $('pwNew').value = ''; })
+    .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; })
+    .then(function () { btn.disabled = false; });
+};
+$('adminBack').onclick = function () { show('vHome'); };
+$('refreshAdmin').onclick = openAdmin;
+$('clearFilter').onclick = function () { logFilter = null; renderAdmin(); };
+
+/* ---------- admin ---------- */
+var adminData = null, logFilter = null, resetOpen = null;
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function when(iso) {
+  if (!iso) return '—';
+  var t = new Date(iso), diff = (Date.now() - t) / 6e4;
+  if (diff < 1) return 'just now';
+  if (diff < 60) return Math.round(diff) + ' min ago';
+  if (diff < 1440 && t.getDate() === new Date().getDate()) return 'today ' + t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return t.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ', ' + t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+function openAdmin() {
+  show('vAdmin');
+  $('userRows').innerHTML = '<tr><td colspan="12">Loading…</td></tr>';
+  api('apiAdmin', session.token).then(function (d) { adminData = d; renderAdmin(); })
+    .catch(function (e) { $('userRows').innerHTML = '<tr><td colspan="12">' + esc(e.message) + '</td></tr>'; });
+}
+function who0() { return adminData && adminData.users.filter(function (u) { return u.key === logFilter; })[0]; }
+function renderAdmin() {
+  var d = adminData; if (!d) return;
+  var students = d.users.filter(function (u) { return u.role !== 'admin'; });
+  var today = d.users.filter(function (u) { return u.activeToday; }).length;
+  var week = d.users.reduce(function (a, u) { return a + u.week; }, 0);
+  var failed = d.users.reduce(function (a, u) { return a + u.failed; }, 0);
+  $('adminTiles').innerHTML = [[d.users.length, 'people registered'], [students.length, 'students'], [today, 'signed in today'], [week, 'sign-ins this week'], [failed, 'wrong-password tries']]
+    .map(function (t) { return '<div class="card tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
+  $('userRows').innerHTML = d.users.map(function (u) {
+    var role = u.role === 'admin' ? '<span class="pill admin">admin</span>' : '<span class="pill">student</span>';
+    var reset = resetOpen === u.key
+      ? '<div class="reset"><input type="text" id="np" placeholder="New password"><button class="mini" data-act="save" data-k="' + esc(u.key) + '">Save</button></div>'
+      : '';
+    return '<tr class="click' + (logFilter === u.key ? ' sel' : '') + '" data-k="' + esc(u.key) + '">' +
+      '<td><b>' + esc(u.name) + '</b>' + (u.activeToday ? ' <span class="pill ok">today</span>' : '') + '</td>' +
+      '<td>' + role + '</td><td class="nowrap">' + when(u.lastLogin) + '</td>' +
+      '<td>' + u.logins + (u.failed ? ' <span class="pill bad">' + u.failed + ' wrong</span>' : '') + '</td>' +
+      '<td>' + (u.wordsLearned || 0) + '</td><td class="nowrap">' + u.versesLearned + ' / 701</td><td>' + (u.byHeart || 0) + '</td>' +
+      '<td class="nowrap">' + (u.todayMinutes || 0) + ' min</td><td class="nowrap">' + u.practiceMinutes + ' min</td><td>' + esc(u.lastVerse || '—') + '</td><td>' + esc((u.certificates || []).join(', ') || '—') + '</td>' +
+      '<td><button class="mini" data-act="reset" data-k="' + esc(u.key) + '">Reset password</button> ' +
+      '<button class="mini" data-act="role" data-k="' + esc(u.key) + '" data-r="' + (u.role === 'admin' ? 'student' : 'admin') + '">' + (u.role === 'admin' ? 'Remove admin' : 'Make admin') + '</button>' + reset + '</td></tr>';
+  }).join('') || '<tr><td colspan="12">No one has registered yet.</td></tr>';
+  var pr = (d.practice || []).filter(function (l) { return !logFilter || l.key === logFilter; });
+  $('pracTitle').textContent = logFilter && who0() ? 'Chanting attempts of ' + who0().name : 'Chanting attempts';
+  $('pracRows').innerHTML = pr.map(function (l) {
+    return '<tr><td class="nowrap">' + when(l.time) + '</td><td>' + esc(l.name) + '</td><td>' + esc(l.where) + '</td><td>' + (l.kind === 'verse' ? 'whole verse' + (l.byHeart ? ' · by heart' : '') : 'word') + '</td>' +
+      '<td class="deva">' + esc(l.target) + '</td><td class="deva">' + esc(l.heard) + '</td><td><span class="pill ' + (l.passed ? 'ok' : 'bad') + '">' + l.score + '%</span></td></tr>';
+  }).join('') || '<tr><td colspan="7">No chanting practice yet.</td></tr>';
+  var log = d.log.filter(function (l) { return !logFilter || l.key === logFilter; });
+  var who = logFilter && d.users.filter(function (u) { return u.key === logFilter; })[0];
+  $('logTitle').textContent = who ? 'Sign-ins of ' + who.name : 'Sign-in log';
+  $('clearFilter').classList.toggle('hidden', !logFilter);
+  $('logRows').innerHTML = log.map(function (l) {
+    var cls = l.event === 'failed login' ? 'bad' : (l.event === 'login' || l.event === 'registered') ? 'ok' : '';
+    return '<tr><td class="nowrap">' + when(l.time) + '</td><td>' + esc(l.name) + '</td><td><span class="pill ' + cls + '">' + esc(l.event) + '</span></td></tr>';
+  }).join('') || '<tr><td colspan="3">No activity yet.</td></tr>';
+  if (resetOpen && $('np')) $('np').focus();
+}
+$('userRows').onclick = function (e) {
+  var b = e.target.closest('button'), tr = e.target.closest('tr');
+  if (e.target.tagName === 'INPUT') return;
+  if (b) {
+    var k = b.dataset.k;
+    if (b.dataset.act === 'reset') { resetOpen = resetOpen === k ? null : k; renderAdmin(); }
+    if (b.dataset.act === 'save') {
+      var np = $('np').value;
+      api('apiAdminResetPassword', session.token, k, np).then(function () { resetOpen = null; toast('Password changed. Please tell them the new one.'); openAdmin(); })
+        .catch(function (err) { toast(err.message); });
+    }
+    if (b.dataset.act === 'role') {
+      api('apiAdminSetRole', session.token, k, b.dataset.r).then(function () { toast('Updated.'); openAdmin(); })
+        .catch(function (err) { toast(err.message); });
+    }
+    return;
+  }
+  if (tr && tr.dataset.k) { logFilter = logFilter === tr.dataset.k ? null : tr.dataset.k; renderAdmin(); }
+};
+
+/* ---------- start ---------- */
+(function start() {
+  $('uName').value = store.get('hm_name') || '';
+  var t = store.get('hm_token');
+  if (!t) { show('vAuth'); return; }
+  api('apiResume', t).then(function (res) {
+    if (res) { session = { token: t, user: res.user }; enterHome(false); }
+    else { store.del('hm_token'); show('vAuth'); }
+  }).catch(function () { show('vAuth'); });
+})();
+</script>
+</body>
+</html>
