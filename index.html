@@ -676,7 +676,27 @@ function lev(a, b) {
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[m][n];
 }
-function sim(a, b) { a = norm(a); b = norm(b); if (!a || !b) return 0; return 1 - lev(a, b) / Math.max(a.length, b.length); }
+function sim0(a, b) { if (!a || !b) return 0; return 1 - lev(a, b) / Math.max(a.length, b.length); }
+/* Sound key: folds spellings that speech recognisers mix up (aspirates, retroflex/dental, ब/व, श/ष/स, long/short vowels, anusvara). */
+function skey(t) {
+  var m = { 'ख':'क','घ':'ग','छ':'च','झ':'ज','ठ':'त','ढ':'द','थ':'त','ध':'द','फ':'प','भ':'व','ट':'त','ड':'द','ण':'न','ब':'व','श':'स','ष':'स',
+            'ा':'','ी':'ि','ू':'ु','ै':'े','ौ':'ो','आ':'अ','ई':'इ','ऊ':'उ','ऐ':'ए','औ':'ओ','ं':'न','्':'' };
+  return norm(t).replace(/ज्ञ/g, 'ग्य').replace(/./g, function (c) { return m[c] != null ? m[c] : c; });
+}
+function sim(a, b) { return Math.max(sim0(norm(a), norm(b)), sim0(skey(a), skey(b))); }
+/* Best match of the target word anywhere inside what was heard (extra words around it are ignored). */
+function within(target, heard) {
+  var t = skey(target), h = skey(heard), m = t.length, n = h.length, i, j;
+  if (m < 3 || !n) return 0;
+  var prev = [], cur;
+  for (j = 0; j <= n; j++) prev[j] = 0;
+  for (i = 1; i <= m; i++) {
+    cur = [i];
+    for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (t[i - 1] === h[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return 1 - Math.min.apply(null, prev) / m;
+}
 
 /* Sounds and flashes */
 var actx = null;
@@ -749,6 +769,7 @@ $('micBtn').onclick = function () {
       alts.forEach(function (a) {
         var cands = [a.replace(/\s+/g, '')].concat(a.split(/\s+/));
         cands.forEach(function (c) { var sc = sim(c, cur.word); if (sc > best) { best = sc; bestText = a; } });
+        var w = within(cur.word, a); if (w > best) { best = w; bestText = a; }
       });
       var ok = best >= PASS_WORD, pct = Math.round(best * 100);
       feedback(ok);
@@ -918,9 +939,14 @@ var stopAt = null;
 $('verseList').addEventListener('click', function (e) {
   var b = e.target.closest('[data-listen]'); if (!b) return;
   var v = Number(b.dataset.listen), r = verseRange(v); if (!r) return;
-  audio.currentTime = r[0]; stopAt = r[1];
-  audio.play().catch(function () { toast('Could not play the audio.'); });
+  playFrom(r[0], r[1]);
 });
+/* Seek only once the audio knows its length; seeking earlier is ignored and it starts from the beginning. */
+function playFrom(t, end) {
+  function go() { audio.currentTime = t; stopAt = end == null ? null : end; audio.play().catch(function () { toast('Could not play the audio.'); }); }
+  if (audio.readyState >= 1) go();
+  else { audio.preload = 'auto'; audio.addEventListener('loadedmetadata', function h() { audio.removeEventListener('loadedmetadata', h); go(); }); audio.load(); }
+}
 audio.addEventListener('timeupdate', function () { if (stopAt != null && audio.currentTime >= stopAt) { audio.pause(); stopAt = null; } });
 $('playBtn').addEventListener('click', function () { stopAt = null; }, true);
 
@@ -946,7 +972,7 @@ function renderTRows() {
   }).join('');
 }
 $('tRows').addEventListener('change', function (e) { var i = e.target.closest('[data-t]'); if (i) { var x = parseFloat(i.value); if (isNaN(x)) delete tStarts[i.dataset.t]; else tStarts[i.dataset.t] = x; } });
-$('tRows').addEventListener('click', function (e) { var b = e.target.closest('[data-tp]'); if (b && tStarts[b.dataset.tp] != null) { stopAt = null; audio.currentTime = tStarts[b.dataset.tp]; audio.play(); } });
+$('tRows').addEventListener('click', function (e) { var b = e.target.closest('[data-tp]'); if (b && tStarts[b.dataset.tp] != null) playFrom(tStarts[b.dataset.tp]); });
 $('tSave').onclick = function () {
   api('apiSaveTimings', session.token, chData.chapter.n, tStarts).then(function () {
     chData.timing = {}; Object.keys(tStarts).forEach(function (k) { chData.timing[k] = tStarts[k]; });
