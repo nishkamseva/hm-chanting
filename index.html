@@ -800,7 +800,8 @@ $('micBtn').onclick = function () {
       feedback(ok);
       cur.el.classList.remove('ok', 'bad'); void cur.el.offsetWidth; cur.el.classList.add(ok ? 'ok' : 'bad');
       $('wordResult').innerHTML = '<div class="result ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'शुभम्! Correct' : 'Not quite, try again') + '</b>' +
-        (alts.length ? 'I heard: <span class="deva">' + esc(bestText || alts[0]) + '</span> · ' + pct + '% match' : 'I couldn’t make out any words.') + '</div>';
+        '<div>Word: <span class="deva">' + esc(cur.word) + '</span>' + (forms.length > 1 ? ' <span style="opacity:.75">(or <span class="deva">' + esc(forms[1]) + '</span>)</span>' : '') + '</div>' +
+        (alts.length ? '<div>I heard: <span class="deva">' + esc(bestText || alts[0]) + '</span> · ' + pct + '% match</div>' : '<div>I couldn’t make out any words.</div>') + '</div>';
       api('apiPractice', session.token, { chapter: chData.chapter.n, verse: cur.v, kind: 'word', target: cur.word, heard: bestText || alts[0] || '', score: pct, passed: ok });
       if (ok) {
         var l = chData.progress.words[cur.v] = chData.progress.words[cur.v] || [];
