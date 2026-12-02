@@ -822,7 +822,7 @@ function renderVerseFoot(v) {
     (best ? ' · Best: words <b>' + best + '%</b>' + (tb != null ? ', tune <b>' + tb + '%</b>' : '') : '') +
     (passed ? ' · <b class="passed">✓ Passed 100%</b>' : '') + '</span>' +
     '<span><label style="display:inline-flex;gap:6px;align-items:center;margin:0 10px 0 0;font-weight:400"><input type="checkbox" class="bh" data-v="' + v + '"> By heart</label>' +
-    '<button class="vbtn" data-v="' + v + '"' + (all ? '' : ' disabled title="Learn every word of this verse first"') + '>🎙 Chant the whole verse</button></span>';
+    '<button class="vbtn" data-v="' + v + '">🎙 Chant the whole verse</button></span>';
 }
 var verseRec = null;
 $('verseList').addEventListener('click', function (e) {
