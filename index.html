@@ -943,7 +943,12 @@ $('verseList').addEventListener('click', function (e) {
 });
 /* Seek only once the audio knows its length; seeking earlier is ignored and it starts from the beginning. */
 function playFrom(t, end) {
-  function go() { audio.currentTime = t; stopAt = end == null ? null : end; audio.play().catch(function () { toast('Could not play the audio.'); }); }
+  function go() {
+    stopAt = end == null ? null : end; audio.currentTime = t;
+    audio.play().then(function () {   // some phones drop the jump; check once it is playing and jump again
+      setTimeout(function () { if (Math.abs(audio.currentTime - t) > 2 && (stopAt == null || audio.currentTime < t || audio.currentTime > stopAt)) audio.currentTime = t; }, 250);
+    }).catch(function () { toast('Could not play the audio.'); });
+  }
   if (audio.readyState >= 1) go();
   else { audio.preload = 'auto'; audio.addEventListener('loadedmetadata', function h() { audio.removeEventListener('loadedmetadata', h); go(); }); audio.load(); }
 }
