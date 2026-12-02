@@ -680,22 +680,15 @@ function sim0(a, b) { if (!a || !b) return 0; return 1 - lev(a, b) / Math.max(a.
 /* Sound key: folds spellings that speech recognisers mix up (aspirates, retroflex/dental, ब/व, श/ष/स, long/short vowels, anusvara). */
 function skey(t) {
   var m = { 'ख':'क','घ':'ग','छ':'च','झ':'ज','ठ':'त','ढ':'द','थ':'त','ध':'द','फ':'प','भ':'व','ट':'त','ड':'द','ण':'न','ब':'व','श':'स','ष':'स',
-            'ा':'','ी':'ि','ू':'ु','ै':'े','ौ':'ो','आ':'अ','ई':'इ','ऊ':'उ','ऐ':'ए','औ':'ओ','ं':'न','्':'' };
+            'ी':'ि','ू':'ु','ै':'े','ौ':'ो','आ':'अ','ई':'इ','ऊ':'उ','ऐ':'ए','औ':'ओ','ं':'न','्':'' };
   return norm(t).replace(/ज्ञ/g, 'ग्य').replace(/./g, function (c) { return m[c] != null ? m[c] : c; });
 }
 function sim(a, b) { return Math.max(sim0(norm(a), norm(b)), sim0(skey(a), skey(b))); }
-/* Best match of the target word anywhere inside what was heard (extra words around it are ignored). */
+/* Best match of the target word against whole heard words (1 to 3 neighbouring words joined); never inside part of a word. */
 function within(target, heard) {
-  var t = skey(target), h = skey(heard), m = t.length, n = h.length, i, j;
-  if (m < 3 || !n) return 0;
-  var prev = [], cur;
-  for (j = 0; j <= n; j++) prev[j] = 0;
-  for (i = 1; i <= m; i++) {
-    cur = [i];
-    for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (t[i - 1] === h[j - 1] ? 0 : 1));
-    prev = cur;
-  }
-  return 1 - Math.min.apply(null, prev) / m;
+  var ws = String(heard).trim().split(/\s+/), best = 0, i, k;
+  for (i = 0; i < ws.length; i++) for (k = 1; k <= 3 && i + k <= ws.length; k++) best = Math.max(best, sim(ws.slice(i, i + k).join(''), target));
+  return best;
 }
 
 /* Sounds and flashes */
