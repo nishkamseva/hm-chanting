@@ -647,7 +647,7 @@ $('verseList').onclick = function (e) {
 /* ---------- chanting practice (browser speech recognition) ---------- */
 var current = null;
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-var PASS_WORD = 0.8, PASS_VERSE_WORD = 0.75;
+var PASS_WORD = 1, PASS_VERSE_WORD = 1;
 
 function isLearned(v, w) { var l = chData && chData.progress.words[v]; return !!(l && l.indexOf(w) >= 0); }
 function verseWords(v) {
@@ -662,8 +662,6 @@ function norm(t) {
     .replace(/[ङञणनम]्(?=[क-ह])/g, 'ं')                      // nasal + halant before consonant = anusvara
     .replace(/ँ/g, 'ं')
     .replace(/ः/g, '')                                        // visarga is often not written by recognisers
-    .replace(/ृ/g, '्रि').replace(/ऋ/g, 'रि')
-    .replace(/ष/g, 'श')
     .replace(/्(?=$|\s)/g, '')                                // final halant
     .replace(/[^ऀ-ॿ]/g, '')
     .replace(/[।॥०-९]/g, '');
@@ -683,7 +681,8 @@ function skey(t) {
             'ी':'ि','ू':'ु','ै':'े','ौ':'ो','आ':'अ','ई':'इ','ऊ':'उ','ऐ':'ए','औ':'ओ','ं':'न','्':'' };
   return norm(t).replace(/ज्ञ/g, 'ग्य').replace(/./g, function (c) { return m[c] != null ? m[c] : c; });
 }
-function sim(a, b) { return Math.max(sim0(norm(a), norm(b)), sim0(skey(a), skey(b))); }
+/* Strict: every letter must match (only spellings that sound identical, like ं / ङ्, are treated as the same). */
+function sim(a, b) { return sim0(norm(a), norm(b)); }
 /* Best match of the target word against whole heard words (1 to 3 neighbouring words joined); never inside part of a word. */
 function within(target, heard) {
   var ws = String(heard).trim().split(/\s+/), best = 0, i, k;
