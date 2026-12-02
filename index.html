@@ -655,6 +655,36 @@ function verseWords(v) {
   return vv ? vv.sa.split(/\s+/).filter(function (w) { return w && !/^[।॥]+$/.test(w); }) : [];
 }
 
+/* Split (padaccheda) form of each verse word, from the Sandhi Vigrah chanting units, so a word may be chanted
+   either joined with sandhi (as written) or split into its separate words. Returns one string per verse word ('' if none). */
+var padaCache = {};
+function padaForms(v) {
+  var key = chData.chapter.n + '.' + v; if (padaCache[key]) return padaCache[key];
+  var W = verseWords(v), row = ((chData.sandhi && chData.sandhi[v]) || []).filter(function (r) { return !r.word && r.pada; })[0];
+  var out = W.map(function () { return ''; });
+  if (row) {
+    var P = row.pada.split(/[|\/।॥]/).map(function (t) { return t.replace(/[०-९0-9]/g, '').replace(/-/g, ' ').trim(); }).filter(String);
+    var n = W.length, m = P.length, INF = 1e9, d = [], from = [], i, j, k;
+    for (i = 0; i <= n; i++) { d[i] = []; from[i] = []; for (j = 0; j <= m; j++) d[i][j] = INF; }
+    d[0][0] = 0;
+    for (i = 1; i <= n; i++) for (j = 1; j <= m; j++) for (k = 1; k <= 4 && k <= j; k++) {
+      if (d[i - 1][j - k] >= INF) continue;
+      var c = d[i - 1][j - k] + 1 - sim0(norm(W[i - 1]), norm(P.slice(j - k, j).join(' ')));
+      if (c < d[i][j]) { d[i][j] = c; from[i][j] = k; }
+    }
+    if (d[n][m] < INF && d[n][m] / n < 0.5) {
+      for (i = n, j = m; i > 0; i--) { k = from[i][j]; out[i - 1] = P.slice(j - k, j).join(' '); j -= k; }
+    }
+  }
+  return (padaCache[key] = out);
+}
+function wordForms(v, word, idx) {
+  var W = verseWords(v), f = padaForms(v), forms = [word];
+  if (idx == null) idx = W.indexOf(word);
+  if (idx >= 0 && f[idx] && norm(f[idx]) !== norm(word)) forms.push(f[idx]);
+  return forms;
+}
+
 /* Make Sanskrit and Hindi spellings comparable. */
 function norm(t) {
   return String(t).normalize('NFC')
@@ -686,7 +716,7 @@ function sim(a, b) { return sim0(norm(a), norm(b)); }
 /* Best match of the target word against whole heard words (1 to 3 neighbouring words joined); never inside part of a word. */
 function within(target, heard) {
   var ws = String(heard).trim().split(/\s+/), best = 0, i, k;
-  for (i = 0; i < ws.length; i++) for (k = 1; k <= 3 && i + k <= ws.length; k++) best = Math.max(best, sim(ws.slice(i, i + k).join(''), target));
+  for (i = 0; i < ws.length; i++) for (k = 1; k <= 3 && i + k <= ws.length; k++) best = Math.max(best, sim(ws.slice(i, i + k).join(' '), target));
   return best;
 }
 
@@ -758,10 +788,13 @@ $('micBtn').onclick = function () {
     onDone: function (heard) {
       wordRec = null; btn.classList.remove('listen'); btn.textContent = '🎙 Chant again';
       var alts = heard.length ? heard[heard.length - 1] : [], best = 0, bestText = '';
+      var sibs = [].slice.call(document.querySelectorAll('#v' + cur.v + ' .w')), forms = wordForms(cur.v, cur.word, sibs.indexOf(cur.el));
       alts.forEach(function (a) {
-        var cands = [a.replace(/\s+/g, '')].concat(a.split(/\s+/));
-        cands.forEach(function (c) { var sc = sim(c, cur.word); if (sc > best) { best = sc; bestText = a; } });
-        var w = within(cur.word, a); if (w > best) { best = w; bestText = a; }
+        var cands = [a].concat(a.split(/\s+/));   // norm() drops the spaces itself
+        forms.forEach(function (f) {
+          cands.forEach(function (c) { var sc = sim(c, f); if (sc > best) { best = sc; bestText = a; } });
+          var w = within(f, a); if (w > best) { best = w; bestText = a; }
+        });
       });
       var ok = best >= PASS_WORD, pct = Math.round(best * 100);
       feedback(ok);
@@ -809,10 +842,13 @@ $('verseList').addEventListener('click', function (e) {
       var tune = tuneRef && mine ? tuneScore(mine, tuneRef) : null;
       var said = heard.map(function (alts) { return alts[0]; }).join(' ').split(/\s+/).filter(String);
       var target = verseWords(v), j = 0, hits = target.map(function () { return false; });
-      target.forEach(function (w, i) {          // walk forward through what was heard, allowing skips
-        for (var k = j; k < Math.min(said.length, j + 4); k++) {
-          var one = sim(said[k], w), two = k + 1 < said.length ? sim(said[k] + said[k + 1], w) : 0;
-          if (one >= PASS_VERSE_WORD || two >= PASS_VERSE_WORD) { hits[i] = true; j = k + (two > one ? 2 : 1); break; }
+      target.forEach(function (w, i) {          // walk forward through what was heard, allowing skips; joined or split form both count
+        var forms = wordForms(v, w, i);
+        outer: for (var k = j; k < Math.min(said.length, j + 4); k++) {
+          for (var len = 1; len <= 4 && k + len <= said.length; len++) {
+            var chunk = said.slice(k, k + len).join(' ');
+            if (forms.some(function (f) { return sim(chunk, f) >= PASS_VERSE_WORD; })) { hits[i] = true; j = k + len; break outer; }
+          }
         }
       });
       var pct = Math.round(hits.filter(Boolean).length / target.length * 100), wordsOk = pct === 100;
